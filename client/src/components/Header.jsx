@@ -6,8 +6,8 @@ export function Logo({ className = '' }) {
   );
 }
 
-const GITHUB = 'https://github.com/KeiferJoel/nodra';
-const LINKS = [['Features', '#features'], ['Open source', '#open-source']];
+const GITHUB = 'https://github.com/KeiferJoel';
+const LINKS = [['Features', '#features'], ['Open source', 'https://github.com/KeiferJoel/nodra']];
 
 export default function Header() {
   const link = 'rounded px-3 py-1.5 hover:text-black';

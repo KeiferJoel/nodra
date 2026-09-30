@@ -1,6 +1,6 @@
 <p align="center"><img src="client/public/favicon.svg" width="64" alt="Nodra"></p>
 <h1 align="center">Nodra</h1>
-<p align="center"><strong>Better code. Fewer problems.</strong><br>An open-source AI tool to analyze, understand and improve your code.</p>2
+<p align="center"><strong>Better code. Fewer problems.</strong><br>An open-source AI tool to analyze, understand and improve your code.</p>
 
 ## Features
 - **Analyze** – find bugs, bad practices and suspicious code
