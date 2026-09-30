@@ -2,6 +2,10 @@
 <h1 align="center">Nodra</h1>
 <p align="center"><strong>Better code. Fewer problems.</strong><br>An open-source AI tool to analyze, understand and improve your code.</p>
 
+
+
+**Live demo:** https://nodra.onrender.com/
+
 ## Features
 - **Analyze** – find bugs, bad practices and suspicious code
 - **Explain** – understand unfamiliar code quickly
