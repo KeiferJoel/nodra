@@ -10,41 +10,40 @@ function CodeBlock({ code, onApply }) {
         <button onClick={copy} className="rounded px-2 py-0.5 text-xs text-neutral-600 hover:bg-neutral-200">{copied ? 'Copied' : 'Copy'}</button>
         {onApply && <button onClick={onApply} className="rounded bg-accent px-2 py-0.5 text-xs text-[#fff] hover:bg-red-600">Apply Fix</button>}
       </div>
-      <pre className="max-h-80 overflow-auto p-3 font-mono text-[13px] leading-relaxed"><code>{code}</code></pre>
+      <pre className="max-h-72 overflow-auto p-3 font-mono text-[13px] leading-relaxed"><code>{code}</code></pre>
     </div>
   );
 }
 
 const H = ({ children }) => <h3 className="mb-1 mt-5 text-sm font-semibold first:mt-0">{children}</h3>;
+const card = 'rise fixed right-3 top-3 z-30 max-h-[calc(100%-1.5rem)] w-[min(420px,calc(100%-1.5rem))] overflow-y-auto rounded-2xl border border-neutral-200 bg-white p-5 max-md:inset-x-2 max-md:bottom-[calc(0.5rem+env(safe-area-inset-bottom,0px))] max-md:top-[calc(56.25vw+0.5rem)] max-md:max-h-none max-md:w-auto';
+
+function Top({ title, onClose }) {
+  return (
+    <div className="mb-3 flex items-center justify-between">
+      <p className="text-xs font-medium capitalize text-neutral-500">{title}</p>
+      <button onClick={onClose} aria-label="Close results" className="rounded px-2 py-0.5 text-neutral-500 hover:text-black">✕</button>
+    </div>
+  );
+}
 
 export default function Results({ n }) {
   const { status, result: r, task } = n;
-  const shell = 'max-h-[75vh] min-h-[300px] overflow-y-auto rounded-lg border border-neutral-200 p-5 lg:h-[640px] lg:max-h-none';
-
-  if (status === 'loading')
-    return (
-      <div className={`${shell} flex items-center justify-center gap-3 text-neutral-600`} role="status">
-        <span className="flex gap-1">{[0, 1, 2].map((i) => <span key={i} className="dot h-1.5 w-1.5 rounded-full bg-accent" />)}</span>
-        Analyzing your code...
-      </div>
-    );
-
   if (status === 'error')
     return (
-      <div className={`${shell} rise flex flex-col justify-center border-accent/40`} role="alert">
+      <div className={`${card} border-accent/40`} role="alert">
+        <Top title="Error" onClose={n.dismiss} />
         <p className="font-medium text-accent">Something went wrong.</p>
-        <p className="mt-2 text-neutral-600">Nodra couldn't analyze your code.<br />Please try again.</p>
-        <button onClick={() => n.run(task)} className="mt-4 self-start rounded-md border border-neutral-300 px-3 py-1.5 text-sm hover:border-black">Try again</button>
+        <p className="mt-2 text-neutral-600">Nodra couldn&rsquo;t analyze your code.<br />Please try again.</p>
+        <button onClick={() => n.run(task)} className="mt-4 rounded-md border border-neutral-300 px-3 py-1.5 text-sm hover:border-black">Try again</button>
       </div>
     );
-
-  if (status !== 'done')
-    return <div className={`${shell} flex items-center justify-center text-center text-sm text-neutral-500`}>Choose an action to see results here.</div>;
+  if (status !== 'done') return null;
 
   const canApply = r.correctedCode && (task === 'fix' || task === 'improve');
   return (
-    <div className={`${shell} rise`}>
-      <p className="mb-3 text-xs font-medium capitalize text-neutral-500">{task === 'analyze' ? 'Analysis' : task}</p>
+    <div className={card}>
+      <Top title={task === 'analyze' ? 'Analysis' : task} onClose={n.dismiss} />
       {r.summary && <p className="mb-2 text-[15px]">{r.summary}</p>}
 
       {r.issues.map((it, i) => (

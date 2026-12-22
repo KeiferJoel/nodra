@@ -4,16 +4,35 @@ import dotenv from 'dotenv';
 dotenv.config({ path: fileURLToPath(new URL('../.env', import.meta.url)) });
 import express from 'express';
 import helmet from 'helmet';
-import cors from 'cors';
 import routes from './routes/ai.js';
 import { limiter } from './middleware/rateLimit.js';
+import { originGuard, dailyLimiter, budgetGuard } from './middleware/security.js';
 
 const app = express();
+app.disable('x-powered-by');
 app.set('trust proxy', 1);
-app.use(helmet());
-app.use(cors({ origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173' }));
+app.use(helmet({
+  crossOriginEmbedderPolicy: false,
+  contentSecurityPolicy: {
+    useDefaults: false,
+    directives: {
+      'default-src': ["'self'"],
+      'script-src': ["'self'"],
+      'style-src': ["'self'", "'unsafe-inline'"], // Monaco injects inline styles
+      'img-src': ["'self'", 'data:'],
+      'font-src': ["'self'", 'data:'],
+      'worker-src': ["'self'", 'blob:'],
+      'connect-src': ["'self'"],
+      'object-src': ["'none'"],
+      'base-uri': ["'self'"],
+      'form-action': ["'self'"],
+      'frame-ancestors': ["'none'"],
+    },
+  },
+}));
 app.use(express.json({ limit: '100kb' }));
-app.use('/api', limiter, routes);
+app.use('/api', originGuard, limiter, dailyLimiter, budgetGuard, routes);
+app.use('/api', (_req, res) => res.status(404).json({ error: 'not_found' }));
 
 // Serve the built client in production
 const dist = fileURLToPath(new URL('../client/dist', import.meta.url));

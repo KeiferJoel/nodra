@@ -6,23 +6,16 @@ export function Logo({ className = '' }) {
   );
 }
 
-const GITHUB = 'https://github.com/KeiferJoel';
-const LINKS = [['Features', '#features'], ['Open source', 'https://github.com/KeiferJoel/nodra']];
+const icon = { width: 16, height: 16, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true };
+const Sun = () => (<svg {...icon}><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>);
+const Moon = () => (<svg {...icon}><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>);
 
-export default function Header() {
-  const link = 'rounded px-3 py-1.5 hover:text-black';
+export function ThemeToggle({ theme, onToggle }) {
+  const next = theme === 'dark' ? 'light' : 'dark';
   return (
-    <header className="sticky top-0 z-10 border-b border-neutral-200 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <a href="#top"><Logo className="text-lg" /></a>
-        <nav className="flex items-center gap-1 text-sm text-neutral-600">
-          {LINKS.map(([label, href]) => (
-            <a key={label} href={href} className={`${link} hidden sm:inline`}>{label}</a>
-          ))}
-          <a href={`${GITHUB}#readme`} target="_blank" rel="noreferrer" className={link}>Docs</a>
-          <a href={GITHUB} target="_blank" rel="noreferrer" className="ml-2 rounded border border-neutral-300 px-3 py-1.5 hover:border-black hover:text-black">GitHub</a>
-        </nav>
-      </div>
-    </header>
+    <button onClick={onToggle} aria-label={`Switch to ${next} theme`} title={`Switch to ${next} theme`}
+      className="rounded border border-neutral-300 p-1.5 text-neutral-600 hover:border-black hover:text-black">
+      {theme === 'dark' ? <Sun /> : <Moon />}
+    </button>
   );
 }

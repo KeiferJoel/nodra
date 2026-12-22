@@ -11,6 +11,7 @@ export function useNodra() {
   const [code, setCode] = useState('');
   const [language, setLanguage] = useState('javascript');
   const [task, setTask] = useState(null);
+  const [selected, setSelected] = useState(null); // chosen action; nothing runs until Send
   const [status, setStatus] = useState('idle'); // idle | loading | done | error
   const [result, setResult] = useState(null);
   const [messages, setMessages] = useState([]);
@@ -41,6 +42,7 @@ export function useNodra() {
     setChatBusy(false);
   }
 
-  return { code, setCode, language, setLanguage, task, status, result, messages, chatBusy, canRun, run, ask,
+  return { code, setCode, language, setLanguage, task, status, result, messages, chatBusy, canRun, run, ask, selected, setSelected,
+    send: () => selected && run(selected), dismiss: () => setStatus('idle'),
     clear: () => { setCode(''); setResult(null); setStatus('idle'); setMessages([]); } };
 }

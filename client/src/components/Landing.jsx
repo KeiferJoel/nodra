@@ -1,6 +1,5 @@
 import { Logo } from './Header.jsx';
 
-const GITHUB = 'https://github.com/KeiferJoel/nodra';
 const FEATURES = [
   ['Find Bugs', 'Detect potential problems before they become bigger issues.'],
   ['Explain Code', 'Understand unfamiliar code faster.'],
@@ -23,31 +22,25 @@ export function Features() {
   );
 }
 
-export function OpenSource() {
+export function Privacy() {
   return (
-    <section id="open-source" className="scroll-mt-16 border-y border-neutral-200 bg-neutral-50">
+    <section id="privacy" className="scroll-mt-16 border-y border-neutral-200 bg-neutral-50">
       <div className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6">
-        <h2 className="text-2xl font-semibold tracking-tight">Built for developers. Open for everyone.</h2>
-        <p className="mx-auto mt-3 max-w-xl text-neutral-600">Nodra is an open-source AI coding tool designed to help developers understand and improve their code.</p>
-        <a href={GITHUB} target="_blank" rel="noreferrer" className="mt-6 inline-block rounded-md bg-black px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800">View on GitHub</a>
+        <h2 className="text-2xl font-semibold tracking-tight">Your code stays yours.</h2>
+        <p className="mx-auto mt-3 max-w-xl text-neutral-600">Nodra doesn&rsquo;t store your code or your conversations. To produce results, your code is sent to an AI provider (Google Gemini) for processing. Avoid pasting secrets or credentials.</p>
       </div>
     </section>
   );
 }
 
 export function Footer() {
-  const link = 'hover:text-black';
   return (
     <footer className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-10 text-sm text-neutral-500 sm:flex-row sm:items-end sm:justify-between sm:px-6">
       <div>
         <Logo className="text-base text-black" />
-        <p className="mt-1">Open-source AI tools for developers.</p>
+        <p className="mt-1">AI tools for developers.</p>
       </div>
-      <p className="flex gap-4">
-        <a className={link} href={GITHUB} target="_blank" rel="noreferrer">GitHub</a>
-        <a className={link} href={`${GITHUB}#readme`} target="_blank" rel="noreferrer">Documentation</a>
-        <a className={link} href={`${GITHUB}/blob/main/LICENSE`} target="_blank" rel="noreferrer">MIT License</a>
-      </p>
+      <p>&copy; 2026 Nodra. All rights reserved.</p>
     </footer>
   );
 }

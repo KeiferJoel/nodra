@@ -1,12 +1,17 @@
 {
   "name": "nodra",
   "private": true,
-  "license": "MIT",
+  "license": "UNLICENSED",
   "scripts": {
     "install:all": "npm install && npm --prefix server install && npm --prefix client install",
     "dev": "concurrently -n server,client \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
     "build": "npm --prefix client run build",
-    "start": "npm --prefix server start"
+    "start": "npm --prefix server start",
+    "dev:cf": "concurrently -n worker,client \"wrangler dev --port 8787\" \"npm --prefix client run dev\"",
+    "deploy": "npm run build && wrangler deploy"
   },
-  "devDependencies": { "concurrently": "^9.0.0" }
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "wrangler": "^4.36.0"
+  }
 }
